@@ -47,4 +47,7 @@ npm run build
 npm run preview
 💡 Hackathon Notes
 Built for Hacklabify — focusing on solving a niche workflow problem for data scientists and ML engineers with a minimal, dark-themed developer user interface.
-Live➡️ https://hacklabify-hackathon.vercel.app/
+---
+---------------------------------------------------
+| Live➡️ https://hacklabify-hackathon.vercel.app/ |
+---------------------------------------------------
