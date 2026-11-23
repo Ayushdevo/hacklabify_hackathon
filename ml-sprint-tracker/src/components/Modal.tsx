@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 interface ModalProps {
   open: boolean
@@ -8,6 +8,18 @@ interface ModalProps {
 }
 
 export function Modal({ open, onClose, title, children }: ModalProps) {
+  const titleId = useId()
+  const dialog = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.activeElement
+    dialog.current?.focus()
+    return () => {
+      if (previous instanceof HTMLElement) previous.focus()
+    }
+  }, [open])
+
   useEffect(() => {
     if (!open) return
     const handler = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -20,10 +32,12 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-lg rounded-xl border border-slate-700/60 bg-slate-900 shadow-2xl">
+      <div ref={dialog} role="dialog" aria-labelledby={titleId} tabIndex={-1} className="relative w-full max-w-lg rounded-xl border border-slate-700/60 bg-slate-900 shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-700/60 px-6 py-4">
-          <h2 className="text-lg font-semibold text-white">{title}</h2>
+          <h2 id={titleId} className="text-lg font-semibold text-white">{title}</h2>
           <button
+            type="button"
+            aria-label="Close dialog"
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
           >
