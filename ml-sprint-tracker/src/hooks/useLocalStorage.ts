@@ -26,16 +26,22 @@ function loadData(): AppData {
 
 export function useLocalStorage() {
   const [data, setData] = useState<AppData>(loadData)
+  const [storageError, setStorageError] = useState(false)
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+      setStorageError(false)
+    } catch {
+      setStorageError(true)
+    }
   }, [data])
 
   const update = useCallback((updater: (prev: AppData) => AppData) => {
     setData(updater)
   }, [])
 
-  return { data, update }
+  return { data, update, storageError }
 }
 
 export function generateId(): string {

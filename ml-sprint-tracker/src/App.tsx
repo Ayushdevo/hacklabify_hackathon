@@ -14,7 +14,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 ]
 
 function App() {
-  const { data, update } = useLocalStorage()
+  const { data, update, storageError } = useLocalStorage()
   const [activeTab, setActiveTab] = useState<Tab>('competitions')
 
   const activeCompetitions = data.competitions.filter((c) => c.status === 'active').length
@@ -151,6 +151,11 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-8">
+        {storageError && (
+          <p role="alert" className="mb-4 text-sm text-amber-300">
+            Changes could not be saved in this browser. They may be lost when you reload.
+          </p>
+        )}
         <StatsCards
           activeCompetitions={activeCompetitions}
           modelsInProgress={modelsInProgress}
