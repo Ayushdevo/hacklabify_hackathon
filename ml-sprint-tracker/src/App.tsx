@@ -60,7 +60,7 @@ function App() {
     const inDays = (n: number) => {
       const d = new Date(now)
       d.setDate(d.getDate() + n)
-      return d.toISOString().split('T')[0]
+      return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10)
     }
     update(() => ({
       competitions: [

@@ -1,13 +1,13 @@
 export function daysUntil(dateStr: string): number {
   const target = new Date(dateStr)
   const now = new Date()
-  now.setHours(0, 0, 0, 0)
-  target.setHours(0, 0, 0, 0)
-  return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+  return (target.getTime() - today) / 86_400_000
 }
 
 export function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     month: 'short',
     day: 'numeric',
     year: 'numeric',
