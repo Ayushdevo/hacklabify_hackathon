@@ -13,7 +13,12 @@ function loadData(): AppData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return defaultData
-    return { ...defaultData, ...JSON.parse(raw) }
+    const saved = JSON.parse(raw) as Partial<AppData> | null
+    return {
+      competitions: Array.isArray(saved?.competitions) ? saved.competitions.filter(Boolean) : [],
+      models: Array.isArray(saved?.models) ? saved.models.filter(Boolean) : [],
+      skillLabs: Array.isArray(saved?.skillLabs) ? saved.skillLabs.filter(Boolean) : [],
+    }
   } catch {
     return defaultData
   }
