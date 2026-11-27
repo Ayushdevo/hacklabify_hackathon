@@ -4,6 +4,7 @@ import { StatsCards } from './components/StatsCards'
 import { CompetitionsTab } from './components/CompetitionsTab'
 import { ModelsTab } from './components/ModelsTab'
 import { SkillLabsTab } from './components/SkillLabsTab'
+import { linkedCompetition } from './utils/competitions'
 import { daysUntil } from './utils/dates'
 import type { Tab, Competition, Model, SkillLab } from './types'
 
@@ -38,10 +39,22 @@ function App() {
   }
 
   const saveCompetition = (comp: Competition) =>
-    update((d) => ({ ...d, competitions: upsert(d.competitions, comp) }))
+    update((d) => ({
+      ...d,
+      competitions: upsert(d.competitions, comp),
+      models: d.models.map((model) => linkedCompetition(model, d.competitions)?.id === comp.id
+        ? { ...model, competitionId: comp.id, competitionName: comp.name }
+        : model),
+    }))
 
   const deleteCompetition = (id: string) =>
-    update((d) => ({ ...d, competitions: d.competitions.filter((c) => c.id !== id) }))
+    update((d) => ({
+      ...d,
+      competitions: d.competitions.filter((c) => c.id !== id),
+      models: d.models.map((model) => linkedCompetition(model, d.competitions)?.id === id
+        ? { ...model, competitionId: undefined, competitionName: undefined }
+        : model),
+    }))
 
   const saveModel = (model: Model) =>
     update((d) => ({ ...d, models: upsert(d.models, model) }))
@@ -62,10 +75,11 @@ function App() {
       d.setDate(d.getDate() + n)
       return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10)
     }
+    const housePricesId = crypto.randomUUID()
     update(() => ({
       competitions: [
         {
-          id: crypto.randomUUID(),
+          id: housePricesId,
           name: 'House Prices - Advanced Regression',
           platform: 'Kaggle',
           deadline: inDays(14),
@@ -88,6 +102,7 @@ function App() {
         {
           id: crypto.randomUUID(),
           name: 'XGBoost v2 - log transform',
+          competitionId: housePricesId,
           competitionName: 'House Prices - Advanced Regression',
           score: '0.12451',
           rank: '#89 / 4000',

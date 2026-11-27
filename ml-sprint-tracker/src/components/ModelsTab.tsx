@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Model, ModelStatus, Competition } from '../types'
 import { generateId } from '../hooks/useLocalStorage'
+import { linkedCompetition } from '../utils/competitions'
 import { Modal } from './Modal'
 import { EmptyState, inputClass, Field } from './CompetitionsTab'
 
@@ -49,7 +50,7 @@ export function ModelsTab({ models, competitions, onSave, onDelete }: ModelsTabP
     setEditing(model)
     setForm({
       name: model.name,
-      competitionId: model.competitionId ?? '',
+      competitionId: linkedCompetition(model, competitions)?.id ?? '',
       score: model.score ?? '',
       rank: model.rank ?? '',
       status: model.status,
