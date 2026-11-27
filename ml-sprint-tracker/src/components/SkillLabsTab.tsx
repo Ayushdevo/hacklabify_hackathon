@@ -65,6 +65,7 @@ export function SkillLabsTab({ skillLabs, onSave, onDelete }: SkillLabsTabProps)
     onSave({
       id: editing?.id ?? generateId(),
       ...form,
+      name: form.name.trim(),
       deadline: form.deadline || undefined,
       createdAt: editing?.createdAt ?? now,
     })
@@ -168,7 +169,7 @@ export function SkillLabsTab({ skillLabs, onSave, onDelete }: SkillLabsTabProps)
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editing ? 'Edit Skill Lab' : 'Add Skill Lab'}>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Field label="Module Name" required>
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required placeholder="e.g. Machine Learning Specialization" className={inputClass} />
+            <input pattern={'.*\\S.*'} title="Enter a name containing at least one non-space character" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required placeholder="e.g. Machine Learning Specialization" className={inputClass} />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Platform">

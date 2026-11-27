@@ -65,7 +65,7 @@ export function ModelsTab({ models, competitions, onSave, onDelete }: ModelsTabP
     const comp = competitions.find((c) => c.id === form.competitionId)
     onSave({
       id: editing?.id ?? generateId(),
-      name: form.name,
+      name: form.name.trim(),
       competitionId: form.competitionId || undefined,
       competitionName: comp?.name,
       score: form.score || undefined,
@@ -157,7 +157,7 @@ export function ModelsTab({ models, competitions, onSave, onDelete }: ModelsTabP
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editing ? 'Edit Model' : 'Add Model'}>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Field label="Model Name" required>
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required placeholder="e.g. XGBoost v3 - feature eng" className={inputClass} />
+            <input pattern={'.*\\S.*'} title="Enter a name containing at least one non-space character" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required placeholder="e.g. XGBoost v3 - feature eng" className={inputClass} />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Competition">

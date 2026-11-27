@@ -62,6 +62,7 @@ export function CompetitionsTab({ competitions, onSave, onDelete }: Competitions
     onSave({
       id: editing?.id ?? generateId(),
       ...form,
+      name: form.name.trim(),
       createdAt: editing?.createdAt ?? now,
     })
     setModalOpen(false)
@@ -155,7 +156,7 @@ export function CompetitionsTab({ competitions, onSave, onDelete }: Competitions
         <form onSubmit={handleSubmit} className="space-y-4">
           <Field label="Competition Name" required>
             <input
-              value={form.name}
+              pattern={'.*\\S.*'} title="Enter a name containing at least one non-space character" value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               required
               placeholder="e.g. Titanic - Machine Learning from Disaster"
