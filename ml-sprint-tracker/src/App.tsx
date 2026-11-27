@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocalStorage } from './hooks/useLocalStorage'
+import { generateId, useLocalStorage } from './hooks/useLocalStorage'
 import { StatsCards } from './components/StatsCards'
 import { CompetitionsTab } from './components/CompetitionsTab'
 import { ModelsTab } from './components/ModelsTab'
@@ -75,7 +75,7 @@ function App() {
       d.setDate(d.getDate() + n)
       return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10)
     }
-    const housePricesId = crypto.randomUUID()
+    const housePricesId = generateId()
     update(() => ({
       competitions: [
         {
@@ -89,7 +89,7 @@ function App() {
           createdAt: now.toISOString(),
         },
         {
-          id: crypto.randomUUID(),
+          id: generateId(),
           name: 'Predicting Heart Disease',
           platform: 'DrivenData',
           deadline: inDays(5),
@@ -100,7 +100,7 @@ function App() {
       ],
       models: [
         {
-          id: crypto.randomUUID(),
+          id: generateId(),
           name: 'XGBoost v2 - log transform',
           competitionId: housePricesId,
           competitionName: 'House Prices - Advanced Regression',
@@ -114,7 +114,7 @@ function App() {
       ],
       skillLabs: [
         {
-          id: crypto.randomUUID(),
+          id: generateId(),
           name: 'Machine Learning Specialization',
           platform: 'Coursera',
           deadline: inDays(30),
@@ -125,7 +125,7 @@ function App() {
           createdAt: now.toISOString(),
         },
         {
-          id: crypto.randomUUID(),
+          id: generateId(),
           name: 'Intro to Deep Learning',
           platform: 'Kaggle Learn',
           progress: 100,
