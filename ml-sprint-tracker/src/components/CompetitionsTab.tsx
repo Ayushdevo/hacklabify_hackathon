@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Competition, CompetitionStatus } from '../types'
 import { generateId } from '../hooks/useLocalStorage'
 import { Modal } from './Modal'
+import { webLink } from '../utils/links'
 import { daysUntil, formatDate, urgencyClass, urgencyLabel } from '../utils/dates'
 
 interface CompetitionsTabProps {
@@ -95,6 +96,7 @@ export function CompetitionsTab({ competitions, onSave, onDelete }: Competitions
       ) : (
         <div className="space-y-3">
           {sorted.map((comp) => {
+            const link = webLink(comp.url)
             const days = daysUntil(comp.deadline)
             return (
               <div
@@ -122,9 +124,9 @@ export function CompetitionsTab({ competitions, onSave, onDelete }: Competitions
                   {comp.notes && <p className="mt-1.5 text-xs text-slate-500 truncate">{comp.notes}</p>}
                 </div>
                 <div className="flex items-center gap-1 opacity-100 transition [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
-                  {comp.url && (
+                  {link && (
                     <a
-                      href={comp.url}
+                      href={link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-cyan-400"
@@ -183,7 +185,11 @@ export function CompetitionsTab({ competitions, onSave, onDelete }: Competitions
             <input type="date" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} required className={inputClass} />
           </Field>
           <Field label="URL">
-            <input value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://kaggle.com/..." className={inputClass} />
+            <input type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="Enter an http or https URL" value={form.url} onChange={(e) => {
+              const value = e.target.value
+              e.target.setCustomValidity(value && !webLink(value) ? 'Enter an http or https URL.' : '')
+              setForm({ ...form, url: value })
+            }} placeholder="https://kaggle.com/..." className={inputClass} />
           </Field>
           <Field label="Notes">
             <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} placeholder="Strategy notes, team info..." className={inputClass} />

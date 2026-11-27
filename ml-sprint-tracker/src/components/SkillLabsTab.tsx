@@ -3,6 +3,7 @@ import type { SkillLab, SkillLabStatus } from '../types'
 import { generateId } from '../hooks/useLocalStorage'
 import { Modal } from './Modal'
 import { EmptyState, inputClass, Field } from './CompetitionsTab'
+import { webLink } from '../utils/links'
 import { daysUntil, formatDate, urgencyClass, urgencyLabel } from '../utils/dates'
 
 interface SkillLabsTabProps {
@@ -97,6 +98,7 @@ export function SkillLabsTab({ skillLabs, onSave, onDelete }: SkillLabsTabProps)
       ) : (
         <div className="space-y-3">
           {sorted.map((lab) => {
+            const link = webLink(lab.url)
             const days = lab.deadline ? daysUntil(lab.deadline) : null
             return (
               <div
@@ -141,8 +143,8 @@ export function SkillLabsTab({ skillLabs, onSave, onDelete }: SkillLabsTabProps)
                     {lab.notes && <p className="mt-2 text-xs text-slate-500 truncate">{lab.notes}</p>}
                   </div>
                   <div className="flex gap-1 opacity-100 transition [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
-                    {lab.url && (
-                      <a aria-label={`Open ${lab.name} link`} href={lab.url} target="_blank" rel="noopener noreferrer" className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-amber-400">
+                    {link && (
+                      <a aria-label={`Open ${lab.name} link`} href={link} target="_blank" rel="noopener noreferrer" className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-amber-400">
                         <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
@@ -204,7 +206,11 @@ export function SkillLabsTab({ skillLabs, onSave, onDelete }: SkillLabsTabProps)
             <input type="date" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} className={inputClass} />
           </Field>
           <Field label="URL">
-            <input value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://coursera.org/..." className={inputClass} />
+            <input type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="Enter an http or https URL" value={form.url} onChange={(e) => {
+              const value = e.target.value
+              e.target.setCustomValidity(value && !webLink(value) ? 'Enter an http or https URL.' : '')
+              setForm({ ...form, url: value })
+            }} placeholder="https://coursera.org/..." className={inputClass} />
           </Field>
           <Field label="Notes">
             <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} placeholder="Current module, exam date..." className={inputClass} />
