@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import type { AppData } from '../types'
 
 const STORAGE_KEY = 'ml-sprint-tracker-data'
@@ -28,7 +28,10 @@ export function useLocalStorage() {
   const [data, setData] = useState<AppData>(loadData)
   const [storageError, setStorageError] = useState(false)
 
+  const hasEdits = useRef(false)
+
   useEffect(() => {
+    if (!hasEdits.current) return
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
       setStorageError(false)
@@ -38,6 +41,7 @@ export function useLocalStorage() {
   }, [data])
 
   const update = useCallback((updater: (prev: AppData) => AppData) => {
+    hasEdits.current = true
     setData(updater)
   }, [])
 
