@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import type { AppData } from '../types'
+import { parseStoredData } from '../utils/storage'
 
 const STORAGE_KEY = 'ml-sprint-tracker-data'
 
@@ -13,12 +14,7 @@ function loadData(): AppData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return defaultData
-    const saved = JSON.parse(raw) as Partial<AppData> | null
-    return {
-      competitions: Array.isArray(saved?.competitions) ? saved.competitions.filter(Boolean) : [],
-      models: Array.isArray(saved?.models) ? saved.models.filter(Boolean) : [],
-      skillLabs: Array.isArray(saved?.skillLabs) ? saved.skillLabs.filter(Boolean) : [],
-    }
+    return parseStoredData(raw)
   } catch {
     return defaultData
   }
